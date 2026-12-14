@@ -1,4 +1,3 @@
-| Matter sidecar, fabric keys, Thread IPv6 routes | [matter.md](matter.md) |
 # Borzoi deployment documentation
 
 Complete guide to deploying Borzoi on a Raspberry Pi 4 or 5.
@@ -44,6 +43,7 @@ For each new customer Pi you deploy:
 | Updates and rollback | [updating.md](updating.md) |
 | Installing / replacing / blocking a Hub's connection key | [connection-key.md](connection-key.md) |
 | Nightly backups to Voltini's S3 bucket | [connection-key.md#cloud-backups](connection-key.md#cloud-backups) |
+| Matter sidecar, fabric keys, Thread IPv6 routes | [matter.md](matter.md) |
 | Install a simulation worker node | [sim-nodes.md](sim-nodes.md) |
 | Publishing a multi-arch image | [sim-nodes.md#operator-publishing-a-multi-arch-image](sim-nodes.md#operator-publishing-a-multi-arch-image) |
 | Registry pull failures | [troubleshooting.md#registry-pull-failures](troubleshooting.md#registry-pull-failures) |
