@@ -33,6 +33,10 @@ services:
       # Shared OTA-upgrade channel with the updater sidecar: the backend
       # writes request.json and reads status.json + the capability marker.
       - ./data/upgrade:/data/upgrade
+      # The Matter sidecar's IPC socket (see the `matter` service). Mounted at
+      # the backend's config default `matter.socketPath`
+      # (data/matter-ipc/matter.sock, resolved from /app). No TCP port.
+      - ./data/matter-ipc:/app/data/matter-ipc
     # Readiness probe — `GET /api/health/ready` (plain express, unauthenticated,
     # registered before the tsoa routes so it answers even if those fail).
     # Probed with `node -e` because the slim image ships no curl or wget; node
@@ -55,6 +59,34 @@ services:
       retries: 3
       start_period: 180s
     networks: [borzoi]
+
+  # Matter sidecar — the Hub's Matter controller (matter.js), a separate
+  # process from the backend. Same image as the backend; the image's
+  # entrypoint starts the sidecar instead of the API when BORZOI_MODE=matter
+  # (borzoi-backend docker-entrypoint.sh, docs/features/MATTER_DEVICES.md).
+  #
+  # Host network, so mDNS (_matterc._udp / _matter._tcp) and the IPv6 routes to
+  # the Thread network behind the other app's border router reach it — see the
+  # accept_ra sysctls set by scripts/matter-network.sh. The backend stays on the
+  # `borzoi` bridge and talks to it over a websocket on the Unix socket in
+  # ./data/matter-ipc, never over a TCP port.
+  #
+  # ./data/matter is the fabric storage: the Hub's Matter keys and node list.
+  # Losing it means pairing every Matter device again (docs/matter.md).
+  #
+  # No env_file: the sidecar needs no secret, and its paths come from the
+  # backend's config defaults (matter.socketPath / matter.storagePath).
+  # If it is down the backend keeps running; Matter devices read unavailable.
+  matter:
+    image: ${REGISTRY}/borzoi-backend:${BACKEND_TAG:-latest}
+    container_name: borzoi-matter
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      BORZOI_MODE: matter
+    volumes:
+      - ./data/matter:/app/data/matter
+      - ./data/matter-ipc:/app/data/matter-ipc
 
   # OTA updater sidecar — executes portal-triggered upgrades. Built locally
   # from ./updater (never pushed to a registry). It watches

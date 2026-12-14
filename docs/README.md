@@ -1,3 +1,4 @@
+| Matter sidecar, fabric keys, Thread IPv6 routes | [matter.md](matter.md) |
 # Borzoi deployment documentation
 
 Complete guide to deploying Borzoi on a Raspberry Pi 4 or 5.
@@ -27,6 +28,7 @@ For each new customer Pi you deploy:
 8. **[Updating](updating.md)** — roll out a new release, pin a version, roll back
 9. **[Connection key](connection-key.md)** — the Hub's one credential for Voltini: installing it, replacing it safely on a live site, blocking a leaked one, and enabling cloud backups
 10. **[Troubleshooting](troubleshooting.md)** — diagnosing common problems
+11. **[Matter sidecar](matter.md)** — the Matter controller service, its fabric keys (`data/matter`) and the IPv6 sysctls
 
 ## Quick reference
 

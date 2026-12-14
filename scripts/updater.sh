@@ -39,7 +39,11 @@ POLL_SECONDS="${UPDATER_POLL_SECONDS:-10}"
 # node has no database and only the one `sim` service. The updater service
 # itself is always excluded from the recreate (`--no-deps` + explicit list) so
 # it never recreates itself mid-run.
-OTA_SERVICES="${OTA_SERVICES:-postgres backend frontend nginx}"
+#
+# `matter` (the Matter sidecar) runs the backend image, so it is recreated with
+# the backend: left out, an OTA upgrade would leave it on the old image — and a
+# Hub upgrading into the Matter release would never start it at all.
+OTA_SERVICES="${OTA_SERVICES:-postgres backend matter frontend nginx}"
 OTA_BACKUP="${OTA_BACKUP:-1}"
 
 # ── Self-reload ─────────────────────────────────────────────────────────────
