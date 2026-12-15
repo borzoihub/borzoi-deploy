@@ -23,6 +23,7 @@ See [`docs/`](docs/README.md) for the complete guide:
 - [Connection key](docs/connection-key.md) — installing, replacing and blocking a Hub's credential; cloud backups
 - [TLS / HTTPS](docs/tls.md) — direct-internet installs only
 - [Updating](docs/updating.md) — releases, pinning, rollback, backup/restore
+- [Matter sidecar](docs/matter.md) — the Matter controller service, its fabric keys, the IPv6 sysctls
 - [Troubleshooting](docs/troubleshooting.md) — diagnosing common problems
 
 The rest of this README is a quick reference. Start with [`docs/installation.md`](docs/installation.md) for a fresh install.
@@ -142,13 +143,15 @@ writes a gzipped `pg_dump` to `data/backups/`, keeping 30 days. Off-device
 cloud backup is the `db-backup` service, enabled with the connection key — see
 [docs/connection-key.md](docs/connection-key.md#cloud-backups).
 
-The stateful data lives in two places: the postgres data volume and
-the `.env` file (contains DB password, JWT secret, admin
-password). Back up both:
+The stateful data lives in three places: the postgres data volume, the
+Matter fabric storage `data/matter` (the Hub's Matter keys — losing it
+means pairing every Matter device again; see [docs/matter.md](docs/matter.md))
+and the `.env` file (contains DB password, JWT secret, admin
+password). Back up all three:
 
 ```bash
 cd /opt/borzoi
-sudo tar czf borzoi-backup-$(date +%F).tgz data/postgres .env
+sudo tar czf borzoi-backup-$(date +%F).tgz data/postgres data/matter .env
 ```
 
 **Also copy `.env` to a separate secure location** (password manager,

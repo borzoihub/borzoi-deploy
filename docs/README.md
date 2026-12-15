@@ -27,6 +27,7 @@ For each new customer Pi you deploy:
 8. **[Updating](updating.md)** — roll out a new release, pin a version, roll back
 9. **[Connection key](connection-key.md)** — the Hub's one credential for Voltini: installing it, replacing it safely on a live site, blocking a leaked one, and enabling cloud backups
 10. **[Troubleshooting](troubleshooting.md)** — diagnosing common problems
+11. **[Matter sidecar](matter.md)** — the Matter controller service, its fabric keys (`data/matter`) and the IPv6 sysctls
 
 ## Quick reference
 
@@ -42,6 +43,7 @@ For each new customer Pi you deploy:
 | Updates and rollback | [updating.md](updating.md) |
 | Installing / replacing / blocking a Hub's connection key | [connection-key.md](connection-key.md) |
 | Nightly backups to Voltini's S3 bucket | [connection-key.md#cloud-backups](connection-key.md#cloud-backups) |
+| Matter sidecar, fabric keys, Thread IPv6 routes | [matter.md](matter.md) |
 | Install a simulation worker node | [sim-nodes.md](sim-nodes.md) |
 | Publishing a multi-arch image | [sim-nodes.md#operator-publishing-a-multi-arch-image](sim-nodes.md#operator-publishing-a-multi-arch-image) |
 | Registry pull failures | [troubleshooting.md#registry-pull-failures](troubleshooting.md#registry-pull-failures) |

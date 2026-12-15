@@ -1,3 +1,4 @@
+| `matter` | `${REGISTRY}/borzoi-backend:...` (`BORZOI_MODE=matter`) | Matter controller sidecar on the **host** network; talks to `backend` over the Unix socket in `data/matter-ipc` ([matter.md](matter.md)) | `unless-stopped` |
 # Architecture
 
 ## Component overview
@@ -110,6 +111,8 @@ mechanism to narrow that. Rotating means updating every Hub.
 └── data/
     ├── postgres/              # TimescaleDB data (bind mount)
     ├── backups/               # local nightly pg_dumps (scripts/db-backup.sh, cron 02:00)
+    ├── matter/                # Matter fabric keys + node list — losing it means re-pairing every Matter device
+    ├── matter-ipc/            # Unix socket between backend and the matter sidecar
     └── upgrade/               # OTA request/status files shared by backend and updater
 ```
 

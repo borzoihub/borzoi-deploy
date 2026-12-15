@@ -135,7 +135,7 @@ registry-login → pull → recreate sequence, same `status.json`. Only two thin
    - `OTA_BACKUP=0` — the pre-update DB backup is skipped (a sim node has no DB).
 
    These default to the full-Hub behavior
-   (`OTA_SERVICES="postgres backend frontend nginx"`, `OTA_BACKUP=1`) when unset,
+   (`OTA_SERVICES="postgres backend matter frontend nginx"`, `OTA_BACKUP=1`) when unset,
    so the Hub stack is unaffected.
 
 Trigger updates from the Background jobs page: a node whose reported version is

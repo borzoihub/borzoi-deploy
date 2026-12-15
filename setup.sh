@@ -437,6 +437,25 @@ info ".env written (mode 600)."
 
 mkdir -p data/postgres data/backups data/upgrade nginx/templates
 
+# Matter sidecar: fabric storage (the Hub's Matter keys and node list — losing
+# it means pairing every Matter device again) and the IPC socket shared with
+# the backend. Both containers run as the image's `node` user (uid/gid 1000),
+# which must own them; the fabric keys are private to it. The backend image's
+# entrypoint repeats the chown for a Hub whose dirs docker created as root.
+MATTER_UID=1000
+mkdir -p data/matter data/matter-ipc
+sudo chown "$MATTER_UID:$MATTER_UID" data/matter data/matter-ipc
+sudo chmod 700 data/matter
+sudo chmod 755 data/matter-ipc
+
+# ---------- Matter: IPv6 routes to the Thread network ------------------------
+# The sidecar reaches Thread devices through the other app's border router;
+# the Pi only installs that route if it accepts the router's route info.
+# Persistent (/etc/sysctl.d) and idempotent — see the script.
+
+bash ./scripts/matter-network.sh || \
+  err "Matter network setup failed — run ./scripts/matter-network.sh <lan interface> by hand."
+
 # ---------- registry auth ---------------------------------------------------
 # Nothing to do here. The `docker login` during the credential prompt above
 # wrote ~/.docker/config.json, which persists across reboots. GHCR takes a

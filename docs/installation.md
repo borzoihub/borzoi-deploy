@@ -142,7 +142,8 @@ What happens after the prompts:
 1. **Registry login verified** — `docker login ghcr.io` with the supplied token, right after the token prompt. If it fails, `setup.sh` exits; run it again.
 2. **Secret generation** — DB password (32 chars), JWT secret (48 chars), bootstrap admin password (24 chars) are auto-generated.
 3. **.env written** to `/opt/borzoi/.env`, mode 600.
-4. **Directories created** — `data/postgres`, `data/backups`, `data/upgrade`, `nginx/templates`.
+4. **Directories created** — `data/postgres`, `data/backups`, `data/upgrade`, `nginx/templates`, and `data/matter` + `data/matter-ipc` owned by uid 1000 (the containers' `node` user). `data/matter` holds the Hub's Matter fabric keys — see [matter.md](matter.md).
+   Then `scripts/matter-network.sh` persistently sets `accept_ra=2` and `accept_ra_rt_info_max_plen=64` on the LAN interface (`/etc/sysctl.d/90-matter.conf`) so the Pi learns the route to a Thread network.
 5. **Images pulled** — `docker compose pull`.
 6. **Stack brought up** — `docker compose up -d`. Binds to `127.0.0.1:8080`.
 7. **Nightly backup cron installed** — `scripts/db-backup.sh` at 02:00, dumps to `data/backups/`.
